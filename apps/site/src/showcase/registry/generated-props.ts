@@ -591,7 +591,7 @@ export const generatedProps: Record<string, PropGroup[]> = {
           "name": "locale",
           "type": "Partial<DayPickerLocale>",
           "required": false,
-          "description": "The locale object used to localize dates. Pass a locale from `react-day-picker/locale` to localize the calendar."
+          "description": "The locale object used to localize dates. Pass a locale from `react-day-picker/locale/<code>` to localize the calendar."
         },
         {
           "name": "mode",
@@ -1270,6 +1270,12 @@ export const generatedProps: Record<string, PropGroup[]> = {
     {
       "rows": [
         {
+          "name": "align",
+          "type": "enum",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "alignOffset",
           "type": "number",
           "required": false,
@@ -1350,6 +1356,18 @@ export const generatedProps: Record<string, PropGroup[]> = {
         {
           "name": "onPointerDownOutside",
           "type": "((event: PointerDownOutsideEvent) => void)",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "enum",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
           "required": false,
           "description": ""
         },
@@ -3065,13 +3083,19 @@ export const generatedProps: Record<string, PropGroup[]> = {
           "name": "absoluteStrokeWidth",
           "type": "boolean",
           "required": false,
-          "description": ""
+          "description": "@deprecated Use `nonScalingStroke` instead."
         },
         {
           "name": "fallback",
           "type": "ReactNode",
           "required": false,
           "description": "Shown while the icon chunk loads (first use only — icons are cached). Defaults to an invisible square so layout doesn't shift."
+        },
+        {
+          "name": "nonScalingStroke",
+          "type": "boolean",
+          "required": false,
+          "description": ""
         },
         {
           "name": "size",
@@ -4191,7 +4215,7 @@ export const generatedProps: Record<string, PropGroup[]> = {
           "type": "boolean",
           "default": "true",
           "required": false,
-          "description": "Whether or not the component is purely decorative. When true, accessibility-related attributes are updated so that that the rendered element is removed from the accessibility tree."
+          "description": "Whether or not the component is purely decorative. When true, accessibility-related attributes are updated so that the rendered element is removed from the accessibility tree."
         },
         {
           "name": "orientation",
@@ -4625,6 +4649,12 @@ export const generatedProps: Record<string, PropGroup[]> = {
           "type": "enum",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "preserveThumbOrder",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, thumbs keep their relative order and won't cross over one another while dragging. Each thumb is constrained to the values of its neighbors instead of swapping positions when dragged past them. @defaultValue false"
         },
         {
           "name": "showValue",
