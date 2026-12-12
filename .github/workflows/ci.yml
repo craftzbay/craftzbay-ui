@@ -4,12 +4,59 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # Lockfile is produced in CI, never on a developer machine. On a same-repo PR
+  # whose pnpm-lock.yaml no longer matches the manifests, regenerate it, push it
+  # with GITHUB_TOKEN and stop: a GITHUB_TOKEN push starts no run, so start one on
+  # the new head with `gh workflow run ci.yml --ref <branch>`. On main and on a
+  # matching lockfile this only checks (--frozen-lockfile).
+  lockfile:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      regenerated: ${{ steps.regen.outputs.regenerated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.24.0
+          cache: pnpm
+
+      - id: regen
+        env:
+          CAN_PUSH: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          echo "regenerated=false" >> "$GITHUB_OUTPUT"
+          if pnpm install --frozen-lockfile; then exit 0; fi
+          if [ "$CAN_PUSH" != "true" ]; then
+            echo "pnpm-lock.yaml does not match the manifests" >&2; exit 1
+          fi
+          pnpm install --no-frozen-lockfile
+          git config user.name runestone-ci
+          git config user.email ci@runestonetechnologies.com
+          git add pnpm-lock.yaml
+          git commit -m "deps: regenerate lockfiles"
+          git push
+          echo "regenerated=true" >> "$GITHUB_OUTPUT"
+
   verify:
+    needs: lockfile
+    if: needs.lockfile.outputs.regenerated != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +65,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.24.0
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
@@ -66,6 +113,8 @@ jobs:
   # this job typechecks + tests the library against React 18. React is
   # overridden for the whole workspace (see step below).
   test-react-18:
+    needs: lockfile
+    if: needs.lockfile.outputs.regenerated != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +123,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.24.0
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
@@ -99,13 +148,16 @@ jobs:
   # refreshed by the "Visual baselines (Linux)" workflow — see apps/site/e2e/README.md.
   # Decide whether the Playwright job is worth running for this change.
   e2e-filter:
+    needs: lockfile
+    if: needs.lockfile.outputs.regenerated != 'true'
     runs-on: ubuntu-latest
     outputs:
-      run: ${{ steps.f.outputs.ui }}
+      run: ${{ github.event_name == 'workflow_dispatch' || steps.f.outputs.ui == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
         id: f
+        if: github.event_name != 'workflow_dispatch'
         with:
           filters: |
             ui:
@@ -130,7 +182,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.24.0
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
