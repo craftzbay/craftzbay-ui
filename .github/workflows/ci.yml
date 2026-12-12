@@ -42,14 +42,24 @@ jobs:
           CAN_PUSH: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           echo "regenerated=false" >> "$GITHUB_OUTPUT"
-          if pnpm install --frozen-lockfile; then exit 0; fi
-          if [ "$CAN_PUSH" != "true" ]; then
-            echo "pnpm-lock.yaml does not match the manifests" >&2; exit 1
+          if ! pnpm install --frozen-lockfile; then
+            if [ "$CAN_PUSH" != "true" ]; then
+              echo "pnpm-lock.yaml does not match the manifests" >&2; exit 1
+            fi
+            pnpm install --no-frozen-lockfile
           fi
-          pnpm install --no-frozen-lockfile
+          # generated-props.ts is derived from dependency types (Radix etc.), so a
+          # dependency bump changes it; regenerate it together with the lockfile.
+          if [ "$CAN_PUSH" = "true" ]; then
+            pnpm --filter @craftzbay/site gen:props
+          fi
+          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
+          if [ "$CAN_PUSH" != "true" ]; then
+            echo "tracked files drifted from the manifests" >&2; git status --porcelain >&2; exit 1
+          fi
           git config user.name runestone-ci
           git config user.email ci@runestonetechnologies.com
-          git add pnpm-lock.yaml
+          git add pnpm-lock.yaml apps/site/src/showcase/registry/generated-props.ts
           git commit -m "deps: regenerate lockfiles"
           git push
           echo "regenerated=true" >> "$GITHUB_OUTPUT"
