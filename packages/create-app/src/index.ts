@@ -251,8 +251,6 @@ async function run() {
       `    ${kleur.cyan(`cd ${projectName}`)}`,
       ...(installNow ? [] : [`    ${kleur.cyan(`${pm} install`)}`]),
       `    ${kleur.cyan(`${pm} run dev`)}`,
-      '',
-      kleur.gray('  Docs: https://ui.runestonetechnologies.com'),
     ].join('\n'),
   );
 }

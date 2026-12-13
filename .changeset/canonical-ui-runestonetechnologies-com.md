@@ -3,6 +3,5 @@
 '@craftzbay/create-app': patch
 ---
 
-Point the showcase links and package `homepage` at https://ui.runestonetechnologies.com,
-the new home of the design system. The previous host, ui.craftzbay.com, is no longer
-served.
+Drop the showcase links, the package `homepage` and the create-app "Docs" line: the
+hosted showcase site is no longer served.
