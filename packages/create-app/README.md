@@ -40,4 +40,3 @@ npm create @craftzbay/app my-app -- --template vite-dashboard
     --no-install        Skip dependency install entirely
 -h, --help              Show this help
 ```
-
