@@ -1,12 +1,7 @@
 # craftzbay-ui
 
-[![npm](https://img.shields.io/npm/v/@craftzbay/ui.svg)](https://www.npmjs.com/package/@craftzbay/ui)
-[![CI](https://github.com/craftzbay/craftzbay-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/craftzbay/craftzbay-ui/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@craftzbay/ui.svg)](./LICENSE)
-
-Monorepo for **[@craftzbay/ui](https://www.npmjs.com/package/@craftzbay/ui)** — a
-refined-minimal Tailwind v4 + React design system — and its showcase site.
-Live demo: **[ui.runestonetechnologies.com](https://ui.runestonetechnologies.com)**.
+Monorepo for **@craftzbay/ui** — a
+refined-minimal Tailwind v4 + React design system — and its showcase app.
 
 > Aesthetic direction: Linear / Vercel / Stripe Dashboard / Notion / Raycast.
 > Neutral-dominant, one accent, hairline borders, generous whitespace, fast quiet motion.
@@ -44,14 +39,13 @@ pnpm add @craftzbay/ui
 Add the Geist Google Fonts `<link>` (Inter is a fallback only), toggle `.dark` on `<html>` for dark mode, render `<Toaster />` once.
 ESM-only, per-module output: `import { Button }` is ~8 KB gz. Name-addressed icons: `import { Icon } from '@craftzbay/ui/icon'`.
 Next.js App Router: since 0.10 every module ships with a `'use client'` banner — import straight from Server Components, no re-export shim (pure utils such as `formatMNT` / `mnStrings` are client-marked too for now).
-Full setup (providers, fonts, dark mode) in [`packages/ui/README.md`](./packages/ui/README.md).
+Full setup (providers, fonts, dark mode) in `packages/ui/README.md`.
 
 ## Design rules
 
-The library implements the [craftzbay/design-research](https://github.com/craftzbay/design-research) guidelines
-([rendered](https://craftzbay.github.io/design-research/)) — that repo is the source of truth
-([`00-defaults.md`](https://github.com/craftzbay/design-research/blob/main/00-defaults.md) holds the canonical numbers);
-[`packages/ui/docs/PHILOSOPHY.md`](./packages/ui/docs/PHILOSOPHY.md) summarises it.
+The library implements the craftzbay/design-research guidelines — that repo is the source of truth
+(`00-defaults.md` holds the canonical numbers);
+`packages/ui/docs/PHILOSOPHY.md` summarises it.
 
 ## Develop
 
@@ -65,8 +59,8 @@ pnpm size           # bundle-size budgets (.size-limit.json)
 pnpm build          # build the library, then the site
 ```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the release flow and the
+See CONTRIBUTING.md for the release flow and the
 new-component checklist. Library usage docs live in
-[`packages/ui/README.md`](./packages/ui/README.md).
+`packages/ui/README.md`.
 
 MIT © craftzbay

@@ -1,6 +1,6 @@
 # @craftzbay/create-app
 
-Scaffold a new project preconfigured with [`@craftzbay/ui`](https://www.npmjs.com/package/@craftzbay/ui).
+Scaffold a new project preconfigured with `@craftzbay/ui`.
 
 ```bash
 npm create @craftzbay/app my-app
@@ -40,10 +40,3 @@ npm create @craftzbay/app my-app -- --template vite-dashboard
     --no-install        Skip dependency install entirely
 -h, --help              Show this help
 ```
-
-## Docs
-
-- Showcase: <https://ui.runestonetechnologies.com>
-- Components: <https://ui.runestonetechnologies.com/#components>
-- Templates: <https://ui.runestonetechnologies.com/#templates>
-- Guides: <https://ui.runestonetechnologies.com/#guides>

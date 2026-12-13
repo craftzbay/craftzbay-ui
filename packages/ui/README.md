@@ -4,13 +4,9 @@ A refined-minimal Tailwind v4 + React design system. Production-grade
 primitives — Button through DataGrid — plus composed patterns
 (authentication, app shell, settings, etc.).
 
-- **Showcase:** [ui.runestonetechnologies.com](https://ui.runestonetechnologies.com)
-- **Components:** [ui.runestonetechnologies.com#components](https://ui.runestonetechnologies.com#components)
-- **Templates:** [ui.runestonetechnologies.com#templates](https://ui.runestonetechnologies.com#templates)
-
 > **Aesthetic direction:** Linear / Vercel / Stripe Dashboard / Notion / Raycast.
 > Neutral-dominant, one accent, hairline borders, generous whitespace, fast quiet
-> motion. See [`docs/PHILOSOPHY.md`](./docs/PHILOSOPHY.md).
+> motion. See `docs/PHILOSOPHY.md`.
 
 ## Install
 
@@ -86,14 +82,13 @@ Precedence is per-component props (`placeholder`, `labels`, `aria-label`) → ne
 
 ## Design rules
 
-This library implements the [craftzbay design-research](https://github.com/craftzbay/design-research) guidelines
-([rendered site](https://craftzbay.github.io/design-research/)) — colour, type, spacing, components, accessibility, tokens.
-design-research is the source of truth (canonical numbers in [`00-defaults.md`](https://github.com/craftzbay/design-research/blob/main/00-defaults.md));
-[`docs/PHILOSOPHY.md`](./docs/PHILOSOPHY.md) is the library-specific summary.
+This library implements the craftzbay design-research guidelines — colour, type, spacing, components, accessibility, tokens.
+design-research is the source of truth (canonical numbers in `00-defaults.md`);
+`docs/PHILOSOPHY.md` is the library-specific summary.
 
 ## Local development
 
-This package lives in the [`craftzbay-ui`](https://github.com/craftzbay/craftzbay-ui)
+This package lives in the `craftzbay-ui`
 monorepo (`packages/ui`). The showcase site is a separate workspace
 (`apps/site`) that consumes this package's source directly. From the repo root:
 
@@ -143,69 +138,69 @@ docs/
 
 ### Inputs
 
-- [Input](./src/components/ui/Input.tsx) — text / email / password / number / search with prefix, suffix, error
-- [Textarea](./src/components/ui/Textarea.tsx) — auto-resize multi-line input
-- [Select](./src/components/ui/Select.tsx) — single-choice menu (Radix)
-- [MultiSelect](./src/components/ui/MultiSelect.tsx) — chip-based multi-choice picker
-- [Combobox](./src/components/ui/Combobox.tsx) — searchable single-select, sync or async
-- [Checkbox](./src/components/ui/Checkbox.tsx) — including indeterminate
-- [RadioGroup](./src/components/ui/RadioGroup.tsx) — mutually-exclusive choices
-- [Switch](./src/components/ui/Switch.tsx) — instant-apply binary toggle
-- [Slider](./src/components/ui/Slider.tsx) — single + range
-- [DatePicker](./src/components/ui/DatePicker.tsx) — single + range
-- [Form primitives](./src/components/ui/Form.tsx) — react-hook-form bindings
+- Input — text / email / password / number / search with prefix, suffix, error
+- Textarea — auto-resize multi-line input
+- Select — single-choice menu (Radix)
+- MultiSelect — chip-based multi-choice picker
+- Combobox — searchable single-select, sync or async
+- Checkbox — including indeterminate
+- RadioGroup — mutually-exclusive choices
+- Switch — instant-apply binary toggle
+- Slider — single + range
+- DatePicker — single + range
+- Form primitives — react-hook-form bindings
 
 ### Buttons
 
-- [Button](./src/components/ui/Button.tsx) — primary · secondary · outline · ghost · destructive · link
-- [IconButton](./src/components/ui/IconButton.tsx) — square icon-only variant
-- [Pagination](./src/components/ui/Pagination.tsx) — numbered + jumps + page-size
+- Button — primary · secondary · outline · ghost · destructive · link
+- IconButton — square icon-only variant
+- Pagination — numbered + jumps + page-size
 
 ### Feedback
 
-- [Alert](./src/components/ui/Alert.tsx) — inline banner, dismissible
-- [Toast](./src/components/ui/Toast.tsx) + `useToast` hook
-- [Spinner](./src/components/ui/Spinner.tsx) — accent / neutral / on-accent tones
-- [Progress](./src/components/ui/Progress.tsx) — linear + circular, determinate + indeterminate
-- [Skeleton](./src/components/ui/Skeleton.tsx) — text, avatar, card variants
-- [EmptyState](./src/components/ui/EmptyState.tsx)
-- [ErrorState](./src/components/ui/ErrorState.tsx) — 404 / 500 / generic
+- Alert — inline banner, dismissible
+- Toast + `useToast` hook
+- Spinner — accent / neutral / on-accent tones
+- Progress — linear + circular, determinate + indeterminate
+- Skeleton — text, avatar, card variants
+- EmptyState
+- ErrorState — 404 / 500 / generic
 
 ### Navigation
 
-- [TopNav](./src/components/ui/TopNav.tsx) + `TopNavLink`
-- [Sidebar](./src/components/ui/Sidebar.tsx) + `SidebarSection` + `SidebarItem` + `SidebarGroup`
-- [Breadcrumbs](./src/components/ui/Breadcrumbs.tsx) — with overflow ellipsis
-- [Tabs](./src/components/ui/Tabs.tsx) — underline + pills variants
-- [Stepper](./src/components/ui/Stepper.tsx) — horizontal + vertical
+- TopNav + `TopNavLink`
+- Sidebar + `SidebarSection` + `SidebarItem` + `SidebarGroup`
+- Breadcrumbs — with overflow ellipsis
+- Tabs — underline + pills variants
+- Stepper — horizontal + vertical
 
 ### Layout
 
-- [Card](./src/components/ui/Card.tsx) + `CardHeader/Title/Description/Content/Footer`
-- [Separator](./src/components/ui/Separator.tsx)
-- [ScrollArea](./src/components/ui/ScrollArea.tsx) — Radix-backed styled scroll
-- [Accordion](./src/components/ui/Accordion.tsx) — single + multiple
+- Card + `CardHeader/Title/Description/Content/Footer`
+- Separator
+- ScrollArea — Radix-backed styled scroll
+- Accordion — single + multiple
 
 ### Overlays
 
-- [Dialog](./src/components/ui/Dialog.tsx) + `ConfirmationDialog`
-- [Sheet](./src/components/ui/Sheet.tsx) — left / right / top / bottom
-- [Popover](./src/components/ui/Popover.tsx)
-- [Tooltip](./src/components/ui/Tooltip.tsx) — 500ms delay default
-- [DropdownMenu](./src/components/ui/DropdownMenu.tsx) — submenus, separators, kbd
-- [ContextMenu](./src/components/ui/ContextMenu.tsx) — right-click menu
-- [CommandPalette](./src/components/ui/CommandPalette.tsx) — ⌘K palette
+- Dialog + `ConfirmationDialog`
+- Sheet — left / right / top / bottom
+- Popover
+- Tooltip — 500ms delay default
+- DropdownMenu — submenus, separators, kbd
+- ContextMenu — right-click menu
+- CommandPalette — ⌘K palette
 
 ### Data display
 
-- [Table](./src/components/ui/Table.tsx) + `TableSortHeader`
-- [DataGrid](./src/components/ui/DataGrid.tsx) — column visibility, filter, sortable
-- [Badge](./src/components/ui/Badge.tsx) — subtle + outline, 6 tones
-- [Avatar](./src/components/ui/Avatar.tsx) + `AvatarGroup`
+- Table + `TableSortHeader`
+- DataGrid — column visibility, filter, sortable
+- Badge — subtle + outline, 6 tones
+- Avatar + `AvatarGroup`
 
 ### Typography
 
-- [Kbd](./src/components/ui/Kbd.tsx) — keyboard shortcut indicator
+- Kbd — keyboard shortcut indicator
 
 ## Blocks (page templates)
 
@@ -214,17 +209,17 @@ record detail, onboarding, first-run — are **not** shipped as importable
 components. They live in the showcase as copy-paste **blocks**: complete pages
 assembled from the primitives above, with the full source on the page. Read it,
 copy it, adapt it — no opaque `<Dashboard />` import. Browse them under
-**Templates** in the [showcase](https://ui.runestonetechnologies.com/#templates).
+**Templates** in the showcase.
 
 ## Documentation
 
-- [`docs/PHILOSOPHY.md`](./docs/PHILOSOPHY.md) — the six principles + forbidden list
-- [`docs/VOICE.md`](./docs/VOICE.md) — tone of voice, button labels, error copy formula
-- [`docs/ACCESSIBILITY.md`](./docs/ACCESSIBILITY.md) — WCAG AA contrast table, keyboard map
+- `docs/PHILOSOPHY.md` — the six principles + forbidden list
+- `docs/VOICE.md` — tone of voice, button labels, error copy formula
+- `docs/ACCESSIBILITY.md` — WCAG AA contrast table, keyboard map
 
 ## Contributing
 
-1. Read [`docs/PHILOSOPHY.md`](./docs/PHILOSOPHY.md) first — the forbidden list is
+1. Read `docs/PHILOSOPHY.md` first — the forbidden list is
    non-negotiable.
 2. Components reference semantic tokens (`bg-card`, `text-accent`), never raw
    palette steps (`bg-indigo-500`).
