@@ -1,5 +1,12 @@
 # create-craftzbay-ui
 
+## 1.1.1
+
+### Patch Changes
+
+- a34062e: Drop the showcase links, the package `homepage` and the create-app "Docs" line: the
+  hosted showcase site is no longer served.
+
 ## 1.1.0
 
 ### Minor Changes
